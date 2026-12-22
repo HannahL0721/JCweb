@@ -238,7 +238,7 @@ function buildShadowStyles() {
       box-shadow: 0 2px 6px rgba(254, 207, 19, 0.45);
     }
 
-    /* Official 6-Tab Bottom Navigation Bar (56px: 足球|過關|賽馬|六合彩|投注區|意見) */
+    /* Official 5-Tab Bottom Navigation Bar (56px: 足球|過關|賽馬|六合彩|投注區) */
     .bottom-tabs {
       position: absolute;
       left: 0; right: 0; bottom: 0;
@@ -247,7 +247,7 @@ function buildShadowStyles() {
       background: #ffffff;
       border-top: 1px solid #e5e7eb;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       pointer-events: auto;
       z-index: 21;
     }
@@ -258,7 +258,6 @@ function buildShadowStyles() {
       gap: 2px; font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 3px 0;
       text-decoration: none; white-space: nowrap;
     }
-    .tab-btn.tab-telegram { color: #229ED9; font-weight: 700; }
     .tab-btn.active { color: #111827; font-weight: 700; }
     .tab-btn.active svg { color: var(--primary); }
     .tab-badge {
@@ -571,7 +570,6 @@ export function createAppShell({
         <button class="tab-btn" data-tab="racing" type="button">${ICONS.racing}<span>賽馬</span></button>
         <button class="tab-btn" data-tab="marksix" type="button">${ICONS.marksix}<span>六合彩</span></button>
         <button class="tab-btn" data-tab="betslip" type="button">${ICONS.slip}<span>投注區</span><span class="tab-badge hidden" id="tabSlipBadge">0</span></button>
-        <a class="tab-btn tab-telegram" id="tabFeedbackTg" href="https://t.me/r4e954" target="_blank" rel="noopener noreferrer" aria-label="透過 Telegram 聯絡意見回饋">${ICONS.telegram}<span>意見</span></a>
       </nav>
     </div>
 

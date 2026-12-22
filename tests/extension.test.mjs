@@ -585,8 +585,9 @@ test("single-file Userscript and Android Chrome root-level ZIP are valid", () =>
   assert.ok(userJs.includes("@match        https://bet.hkjc.com/*"));
   assert.ok(userJs.includes("@grant        none"));
   assert.ok(userJs.includes("hkjc-app-mode-userscript-css"));
-  assert.ok(userJs.includes("https://t.me/r4e954"));
-  assert.ok(userJs.includes("意見"));
+  assert.ok(userJs.includes("@version      1.0.1"));
+  assert.equal(userJs.includes("tabFeedbackTg"), false);
+  assert.equal(userJs.includes("https://t.me/r4e954"), false);
   assert.equal(/\bfetch\s*\(/.test(userJs), false);
   assert.equal(/XMLHttpRequest/.test(userJs), false);
   assert.equal(userJs.includes("eval("), false);
@@ -632,5 +633,5 @@ test("GitHub release artifacts (.gitignore, auto-update URLs, and docs/ GitHub P
   assert.ok(indexHtml.includes("HannahL0721/JCweb"));
   assert.ok(indexHtml.includes("./downloads/hkjc-app-mode.user.js"));
   assert.ok(indexHtml.includes("./downloads/hkjc-chrome.zip"));
-  assert.ok(indexHtml.includes("https://t.me/r4e954"));
+  assert.equal(indexHtml.includes("https://t.me/r4e954"), false);
 });

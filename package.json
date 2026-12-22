@@ -1,6 +1,6 @@
 {
   "name": "hkjc-3in1-app-mode-extension",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "HKJC 3-in-1 App Mode Web Extension (Chrome MV3 + Safari Web Extension) for bet.hkjc.com",
   "type": "module",

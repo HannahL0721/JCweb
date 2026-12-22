@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "HKJC 3-in-1 App 模式",
   "short_name": "HKJC App",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "將 bet.hkjc.com（足球・賽馬・六合彩）手機網頁轉換為 App 介面，完整保留官方安全登入與投注確認。",
   "permissions": [
     "storage"
