@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HKJC App 模式</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <img class="logo" src="icons/icon-48.png" alt="HKJC App Mode" width="32" height="32" />
+      <div class="header-text">
+        <h1>HKJC App 模式</h1>
+        <p id="statusLabel">足球 · 賽馬 · 六合彩</p>
+      </div>
+    </header>
+
+    <main class="body">
+      <section class="card">
+        <div class="label">介面顯示模式</div>
+        <div class="segmented" role="group" aria-label="介面顯示模式">
+          <button type="button" data-mode="auto">自動</button>
+          <button type="button" data-mode="always">永遠開啟</button>
+          <button type="button" data-mode="off">原版網頁</button>
+        </div>
+        <p class="hint">自動模式會於手機或窄螢幕（≤ 900px）啟用；桌面瀏覽器可選「永遠開啟」預覽 480px 手機框。</p>
+      </section>
+
+      <section class="card row">
+        <div>
+          <div class="label">緊湊卡片密度</div>
+          <p class="hint">縮小賽事與排位列距，一屏顯示更多場次</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleCompact" />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="card">
+        <div class="label">快速前往</div>
+        <div class="shortcuts">
+          <button type="button" class="sc-btn fb" data-vertical="football">足球</button>
+          <button type="button" class="sc-btn rc" data-vertical="racing">賽馬</button>
+          <button type="button" class="sc-btn m6" data-vertical="marksix">六合彩</button>
+        </div>
+      </section>
+
+      <p class="safety-note">
+        🔒 安全聲明：本擴充只調整版面與操作介面，不會讀取帳號密碼，亦不會自動提交任何投注；所有登入與確認均於 HKJC 原生頁面完成。
+      </p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

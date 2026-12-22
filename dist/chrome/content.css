@@ -1,0 +1,1170 @@
+/* HKJC 3-in-1 App Mode v2 — Non-destructive CSS Layer */
+/* Official HKJC 3-in-1 visual hierarchy + iOS Safari WebKit-safe Betslip scrollview */
+
+html[data-hkjc-app-mode="on"] {
+  --hkjc-top-h: 48px;
+  --hkjc-pills-h: 40px;
+  --hkjc-action-h: 46px;
+  --hkjc-bottom-h: 56px;
+  --hkjc-safe-top: env(safe-area-inset-top, 0px);
+  --hkjc-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --hkjc-primary: #009944;
+  --hkjc-accent: #00a651;
+  --hkjc-accent-soft: #eef8f0;
+  --hkjc-gold: #fecf13;
+  --hkjc-surface: #ffffff;
+  --hkjc-canvas: #f2f4f7;
+  --hkjc-border: #e5e7eb;
+  --hkjc-text: #111827;
+  --hkjc-muted: #6b7280;
+  overflow-x: clip !important;
+  background: var(--hkjc-canvas) !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-vertical="racing"] {
+  --hkjc-primary: #122c68;
+  --hkjc-accent: #173e96;
+  --hkjc-accent-soft: #e8eefb;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-vertical="marksix"] {
+  --hkjc-primary: #d62d2d;
+  --hkjc-accent: #d62d2d;
+  --hkjc-accent-soft: #fdecec;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-vertical="other"] {
+  --hkjc-primary: #003c84;
+  --hkjc-accent: #003c84;
+  --hkjc-accent-soft: #eef4fc;
+}
+
+html[data-hkjc-app-mode="on"] body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--hkjc-canvas) !important;
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang HK", "Helvetica Neue", sans-serif !important;
+  color: var(--hkjc-text) !important;
+  overflow-x: clip !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Desktop centered mobile-frame preview when forced on wide screen */
+html[data-hkjc-app-mode="on"][data-hkjc-desktop-frame="on"] {
+  background: #0f172a !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-desktop-frame="on"] body {
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  min-height: 100vh !important;
+  background: var(--hkjc-canvas) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Hide cluttered desktop & native mobile chrome non-destructively (React nodes stay mounted) */
+html[data-hkjc-app-mode="on"] .fMenuTR,
+html[data-hkjc-app-mode="on"] .fMenuTR-mobile-con,
+html[data-hkjc-app-mode="on"] .topInfoMenu,
+html[data-hkjc-app-mode="on"] .topBanner,
+html[data-hkjc-app-mode="on"] #topBannerDiv,
+html[data-hkjc-app-mode="on"] .topMenu,
+html[data-hkjc-app-mode="on"] .leftMenuMain,
+html[data-hkjc-app-mode="on"] .footer,
+html[data-hkjc-app-mode="on"] .important-notice,
+html[data-hkjc-app-mode="on"] div[style*="height: 32px"]:has(.important-notice),
+html[data-hkjc-app-mode="on"] .bottom-menu,
+html[data-hkjc-app-mode="on"] .fb-bottom-betslip,
+html[data-hkjc-app-mode="on"] .is-floating .fb-bottom-betslip {
+  display: none !important;
+}
+
+/* Flatten rigid 1024px/1457px React SPA layout wrappers */
+html[data-hkjc-app-mode="on"] #root,
+html[data-hkjc-app-mode="on"] #root > .flex,
+html[data-hkjc-app-mode="on"] .browserVersion,
+html[data-hkjc-app-mode="on"] .isDeviceVersion,
+html[data-hkjc-app-mode="on"] .StandardPage-scrollbars,
+html[data-hkjc-app-mode="on"] #scrollView,
+html[data-hkjc-app-mode="on"] .StandardPage,
+html[data-hkjc-app-mode="on"] .main-content,
+html[data-hkjc-app-mode="on"] .left-content,
+html[data-hkjc-app-mode="on"] .fbMain,
+html[data-hkjc-app-mode="on"] .fbMiddle,
+html[data-hkjc-app-mode="on"] .rcMiddle,
+html[data-hkjc-app-mode="on"] .M6Middel,
+html[data-hkjc-app-mode="on"] .marksixMain,
+html[data-hkjc-app-mode="on"] .fbOddsTable,
+html[data-hkjc-app-mode="on"] #rcOddsTable,
+html[data-hkjc-app-mode="on"] .rcOddsTable {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  float: none !important;
+  overflow-x: clip !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"] .StandardPage-scrollbars,
+html[data-hkjc-app-mode="on"] #scrollView {
+  position: static !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+
+html[data-hkjc-app-mode="on"] .StandardPage {
+  padding-top: calc(var(--hkjc-top-h) + var(--hkjc-pills-h) + var(--hkjc-safe-top)) !important;
+  padding-bottom: calc(var(--hkjc-bottom-h) + var(--hkjc-action-h) + var(--hkjc-safe-bottom) + 18px) !important;
+  background: var(--hkjc-canvas) !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-search-open="true"] .StandardPage {
+  padding-top: calc(var(--hkjc-top-h) + var(--hkjc-pills-h) + 50px + var(--hkjc-safe-top)) !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-vertical="other"] .StandardPage {
+  padding-top: calc(var(--hkjc-top-h) + var(--hkjc-safe-top) + 6px) !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .StandardPage {
+  padding-top: calc(var(--hkjc-top-h) + var(--hkjc-safe-top)) !important;
+}
+
+html[data-hkjc-app-mode="on"] .main-content {
+  display: block !important;
+  padding: 0 6px !important;
+  background: transparent !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-vertical="football"] .main-content {
+  padding: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .left-content {
+  display: block !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Client-side instant filter (CSS-only, never removes React DOM nodes) */
+html[data-hkjc-app-mode="on"] [data-hkjc-filter-hidden="true"] {
+  display: none !important;
+}
+
+/* Shared compact section headers */
+html[data-hkjc-app-mode="on"] .fbOddsTable > header {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  padding: 6px 10px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-hkjc-app-mode="on"] .fbOddsTable > header .fbTitle {
+  display: none !important;
+}
+
+html[data-hkjc-app-mode="on"] .fbOddsTable > .pagination,
+html[data-hkjc-app-mode="on"] #fb_top_pagination {
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  background: #ffffff !important;
+  margin: 0 !important;
+}
+
+/* Date / tournament filter toolbar matching 3-in-1 App */
+html[data-hkjc-app-mode="on"] #date-tourn-selection-sticky,
+html[data-hkjc-app-mode="on"] .date-competition-selection {
+  position: static !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html[data-hkjc-app-mode="on"] #date-tourn-selection-sticky > header {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] #date-tourn-selection-sticky .dropdown,
+html[data-hkjc-app-mode="on"] #date-tourn-selection-sticky .dropdown *,
+html[data-hkjc-app-mode="on"] #date-tourn-selection-sticky button,
+html[data-hkjc-app-mode="on"] #date-tourn-selection-sticky button *,
+html[data-hkjc-app-mode="on"] #date-tourn-selection-sticky span {
+  white-space: nowrap !important;
+  color: #111827 !important;
+}
+
+html[data-hkjc-app-mode="on"] #date-tourn-selection-sticky .dropdown-toggle {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  min-height: 32px !important;
+  padding: 0 10px !important;
+}
+
+/* =================== FOOTBALL 3-IN-1 COMPACT LIST =================== */
+html[data-hkjc-app-mode="on"] .coupon,
+html[data-hkjc-app-mode="on"] .coupon-m {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  margin: 6px 6px 8px !important;
+  width: calc(100% - 12px) !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  background: #ffffff !important;
+}
+
+/* Date group gray strip matching official App */
+html[data-hkjc-app-mode="on"] .coupon-m > div:first-child,
+html[data-hkjc-app-mode="on"] .coupon > .coupon-header {
+  background: #e9ecef !important;
+  color: #1f2937 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  padding: 6px 10px !important;
+}
+
+/* Compact Horizontal Match Row (4–5 matches visible per 844px iPhone screen) */
+html[data-hkjc-app-mode="on"] .match-row-m {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  border: none !important;
+  border-bottom: 1px solid #eef0f3 !important;
+  border-radius: 0 !important;
+  padding: 8px 6px 8px 10px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m:last-child {
+  border-bottom: none !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .matchInfo {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  padding-right: 4px !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .tourn {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 11px !important;
+  color: #6b7280 !important;
+  min-width: 0 !important;
+  line-height: 1.25 !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .tourn > div:first-child {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+  background: #f1f5f9 !important;
+  padding: 0 4px !important;
+  border-radius: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .tournName-m {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-width: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .tourn_es_icon_m {
+  position: static !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .team {
+  width: 100% !important;
+  min-width: 0 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  line-height: 1.28 !important;
+  padding: 1px 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .team > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 1px !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .team > div > span {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+  display: block !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .clock-row,
+html[data-hkjc-app-mode="on"] .match-row-m .inplay-clock-con,
+html[data-hkjc-app-mode="on"] .match-row-m .inplay-clock {
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+  font-size: 11px !important;
+  color: #6b7280 !important;
+  background: transparent !important;
+  border: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin-top: 1px !important;
+}
+
+/* Right side 3 vertical odds + checkbox columns matching Image 5 */
+html[data-hkjc-app-mode="on"] .match-row-m .odds,
+html[data-hkjc-app-mode="on"] .match-row-m .odds.collaspse {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 3px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .oddsCheckboxGrid {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: 52px !important;
+  min-width: 48px !important;
+  min-height: 54px !important;
+  padding: 4px 2px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  transition: background 0.12s ease !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .oddsCheckboxGrid:has(input:checked) {
+  background: var(--hkjc-accent-soft) !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .oddsValueM,
+html[data-hkjc-app-mode="on"] .match-row-m .oddsValueM .oddsColor {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row-m .oddsCheckboxGrid:has(input:checked) .oddsColor {
+  color: #007d37 !important;
+}
+
+/* Inline compact stats / H2H icon at far right of match row */
+html[data-hkjc-app-mode="on"] .match-row-m .image-H2H,
+html[data-hkjc-app-mode="on"] .match-row-m .image-H2H-item {
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  position: static !important;
+  border-radius: 6px !important;
+  background-color: transparent !important;
+  opacity: 0.78 !important;
+  margin: 0 !important;
+}
+
+/* Crisp rounded square checkboxes matching 3-in-1 App */
+html[data-hkjc-app-mode="on"] .checkbox-container.size-20 {
+  min-width: 24px !important;
+  min-height: 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .checkbox-container.size-20 span {
+  border-radius: 5px !important;
+}
+
+/* Compact density option */
+html[data-hkjc-app-mode="on"][data-hkjc-compact="on"] .match-row-m {
+  padding: 5px 4px 5px 8px !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-compact="on"] .match-row-m .team {
+  font-size: 13px !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-compact="on"] .match-row-m .oddsCheckboxGrid {
+  min-height: 46px !important;
+  width: 48px !important;
+}
+
+/* Desktop Football card (.match-row-container) fallback */
+html[data-hkjc-app-mode="on"] .match-row-container {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #eef0f3 !important;
+  padding: 8px 10px !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row .right-border {
+  border-right: none !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row .team {
+  flex: 1 0 100% !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row .odds {
+  flex: 1 1 0 !important;
+  min-width: 82px !important;
+}
+
+html[data-hkjc-app-mode="on"] .match-row .oddsCheckboxGrid {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 42px !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid #d1d5db !important;
+  background: #f9fafb !important;
+}
+
+/* Mix-All-Up (/ch/football/mixallup) */
+html[data-hkjc-app-mode="on"] .allup-next {
+  position: sticky !important;
+  bottom: calc(var(--hkjc-bottom-h) + var(--hkjc-action-h) + var(--hkjc-safe-bottom)) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 8px 12px !important;
+  background: #eef8f0 !important;
+  border-top: 1px solid #bbf7d0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  z-index: 50 !important;
+}
+
+html[data-hkjc-app-mode="on"] .allup-next .btnNext {
+  min-height: 36px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  background: #009944 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Mix-All-Up Step 2 (MIXALLUP_DETAIL): keep A/B/C bar accessible, auto 全選 label, fix Match-3 lockup */
+html[data-hkjc-app-mode="on"] section.MIXALLUP_DETAIL {
+  padding-bottom: calc(var(--hkjc-bottom-h) + var(--hkjc-action-h) + 220px + var(--hkjc-safe-bottom)) !important;
+}
+
+html[data-hkjc-app-mode="on"] .mixallup-detail-calculator .sticky-outer-wrapper {
+  position: sticky !important;
+  top: calc(var(--hkjc-top-h) + var(--hkjc-pills-h) + var(--hkjc-safe-top)) !important;
+  z-index: 120 !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+html[data-hkjc-app-mode="on"] .mixallup-detail-calculator .sticky-inner-wrapper {
+  position: static !important;
+  transform: none !important;
+  background: #ffffff !important;
+}
+
+html[data-hkjc-app-mode="on"] .mixallup-detail-calculator .matches {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  gap: 6px !important;
+  padding: 6px 8px !important;
+  background: #f8fafc !important;
+}
+
+html[data-hkjc-app-mode="on"] .mixallup-detail-calculator .matches .match {
+  flex: 1 0 auto !important;
+  min-width: 108px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  padding: 6px 8px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"] .mixallup-detail-calculator .matches .match.selected-match {
+  border-color: #009944 !important;
+  background: #eef8f0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .mixallup-detail-calculator .matches .match-tick.selected {
+  background-color: #00a651 !important;
+  border-radius: 999px !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-mixallup-all="true"] .selected-betType-text {
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-mixallup-all="true"] .selected-betType-text::after {
+  content: "全選（全部投注種類）";
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+  color: #007d37 !important;
+}
+
+/* Position native calculator panel cleanly ABOVE our action strip + 6-tab bar (no Match-3 blocking!) */
+html[data-hkjc-app-mode="on"] .allup-cal-panel-set.sticky-bottom.show {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: calc(var(--hkjc-bottom-h) + var(--hkjc-action-h) + var(--hkjc-safe-bottom)) !important;
+  z-index: 150 !important;
+  background: #ffffff !important;
+  border-top: 1px solid #d1d5db !important;
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12) !important;
+  padding: 8px 10px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-desktop-frame="on"] .allup-cal-panel-set.sticky-bottom.show {
+  left: 50% !important;
+  right: auto !important;
+  width: 480px !important;
+  margin-left: -240px !important;
+}
+
+html[data-hkjc-app-mode="on"] .allup-cal-panel-set .allup-cal-panel-btn .AddToSlip {
+  min-height: 36px !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+
+/* =================== FOOTBALL MATCH DETAIL (所有賠率 — Images 2–4) =================== */
+html[data-hkjc-app-mode="on"] .match-info {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  background: #eef8f0 !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid #d1fae5 !important;
+  border-radius: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] #FBMatchType_Section,
+html[data-hkjc-app-mode="on"] .FBMatchTypeTabContainer {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  gap: 2px !important;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"] #FBMatchType_Section::-webkit-scrollbar,
+html[data-hkjc-app-mode="on"] .FBMatchTypeTabContainer::-webkit-scrollbar {
+  display: none !important;
+}
+
+html[data-hkjc-app-mode="on"] .FBMatchTypeTab {
+  flex: 1 0 auto !important;
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 3px solid transparent !important;
+  white-space: nowrap !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #374151 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html[data-hkjc-app-mode="on"] .FBMatchTypeTab.active {
+  color: #007d37 !important;
+  font-weight: 700 !important;
+  border-bottom-color: #fecf13 !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .coupon {
+  margin: 8px 8px 0 !important;
+  width: calc(100% - 16px) !important;
+  border-radius: 10px !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .coupon > header,
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .coupon > header *,
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .coupon > div:first-child,
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .coupon > div:first-child *,
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .coupon-header,
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .coupon-header *,
+html[data-hkjc-app-mode="on"] .coupon-m .desc,
+html[data-hkjc-app-mode="on"] .coupon-m .desc *,
+html[data-hkjc-app-mode="on"] .coupon-m .desc-title {
+  color: #1f2937 !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .coupon > header,
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .coupon > div:first-child,
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .coupon-header {
+  background: #e9ecef !important;
+  font-weight: 700 !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-allup-open="true"] #betslip-container,
+html[data-hkjc-app-mode="on"][data-hkjc-allup-open="true"][data-hkjc-betslip-open="true"] #betslip-container {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-match-detail="true"] .oddsCheckboxGrid {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  min-height: 44px !important;
+  padding: 6px 10px !important;
+  width: auto !important;
+}
+
+html[data-hkjc-app-mode="on"] .crsTable,
+html[data-hkjc-app-mode="on"] .sgaTable,
+html[data-hkjc-app-mode="on"] .oddsHAD,
+html[data-hkjc-app-mode="on"] .oddsFHA,
+html[data-hkjc-app-mode="on"] .oddsHHA,
+html[data-hkjc-app-mode="on"] .oddsFTS,
+html[data-hkjc-app-mode="on"] .oddsTTG,
+html[data-hkjc-app-mode="on"] .oddsOOE,
+html[data-hkjc-app-mode="on"] .oddsHFT {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* =================== RACING CARDS & TABLES =================== */
+html[data-hkjc-app-mode="on"][data-hkjc-vertical="racing"] .StandardPage {
+  margin-top: 0 !important;
+  padding-top: calc(var(--hkjc-top-h) + var(--hkjc-pills-h) + var(--hkjc-safe-top) + 12px) !important;
+}
+
+html[data-hkjc-app-mode="on"] .rcMain,
+html[data-hkjc-app-mode="on"] .rcMiddle,
+html[data-hkjc-app-mode="on"] #rcOddsTable,
+html[data-hkjc-app-mode="on"] .rcOddsTable,
+html[data-hkjc-app-mode="on"] .rcOddsTable > header {
+  margin-top: 0 !important;
+  top: auto !important;
+  position: static !important;
+}
+
+html[data-hkjc-app-mode="on"] .rcOddsTable .sticky-outer-wrapper,
+html[data-hkjc-app-mode="on"] .rcOddsTable .sticky-inner-wrapper {
+  position: static !important;
+  height: auto !important;
+  transform: none !important;
+  z-index: auto !important;
+  margin-top: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .rcOddsTable > header {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
+  background: var(--hkjc-surface) !important;
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+  border: 1px solid var(--hkjc-border) !important;
+}
+
+html[data-hkjc-app-mode="on"] .meeting-button {
+  position: static !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  background: var(--hkjc-surface) !important;
+  border-radius: 12px !important;
+  padding: 12px 10px 10px !important;
+  margin-bottom: 10px !important;
+  border: 1px solid var(--hkjc-border) !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"] .meeting-button .slider-container-venue,
+html[data-hkjc-app-mode="on"] .meeting-button .raceNoSliderCon,
+html[data-hkjc-app-mode="on"] .meeting-button .venue-list,
+html[data-hkjc-app-mode="on"] .meeting-button .raceNoSlider {
+  overflow-y: visible !important;
+  height: auto !important;
+  min-height: 44px !important;
+  align-items: center !important;
+  margin-top: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .venue-list,
+html[data-hkjc-app-mode="on"] .raceNoSlider {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  gap: 8px !important;
+  padding: 4px 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"] .race-no-item {
+  flex: 0 0 auto !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+html[data-hkjc-app-mode="on"] .race-no-item.active {
+  background: var(--hkjc-accent) !important;
+  border-color: var(--hkjc-accent) !important;
+  color: #ffffff !important;
+}
+
+html[data-hkjc-app-mode="on"] table.rc-odds-table {
+  width: 100% !important;
+  min-width: 0 !important;
+  border-collapse: collapse !important;
+  background: var(--hkjc-surface) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+html[data-hkjc-app-mode="on"] tr.rc-odds-row td {
+  padding: 8px 4px !important;
+  vertical-align: middle !important;
+  font-size: 13px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+html[data-hkjc-app-mode="on"] tr.rc-odds-row td.rc-odds {
+  min-width: 52px !important;
+  min-height: 44px !important;
+  text-align: center !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+}
+
+html[data-hkjc-app-mode="on"] tr.rc-odds-row td.rc-odds:has(input:checked) {
+  background: var(--hkjc-accent-soft) !important;
+  box-shadow: inset 0 0 0 1.5px var(--hkjc-accent) !important;
+}
+
+/* =================== MARK SIX CARDS & BALLS =================== */
+html[data-hkjc-app-mode="on"] .marksixMain,
+html[data-hkjc-app-mode="on"] .marksixMain .M6Middel,
+html[data-hkjc-app-mode="on"] .marksixMain section,
+html[data-hkjc-app-mode="on"] .marksixMain .marksix-single-middle,
+html[data-hkjc-app-mode="on"] .marksixMain .marksix-multiple-middle,
+html[data-hkjc-app-mode="on"] .marksixMain .marksix-banker-middle,
+html[data-hkjc-app-mode="on"] .marksixMain [class*="marksix-"][class*="-middle"],
+html[data-hkjc-app-mode="on"] .marksixMain .next-draw-table-container,
+html[data-hkjc-app-mode="on"] .marksixMain .single-select-table,
+html[data-hkjc-app-mode="on"] .ball-panel-table-container,
+html[data-hkjc-app-mode="on"] #ball-panel-table-container {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"] .marksixMain {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .next-draw-table-container {
+  border-radius: 12px !important;
+  background: var(--hkjc-surface) !important;
+  padding: 12px !important;
+  margin-bottom: 10px !important;
+  border: 1px solid var(--hkjc-border) !important;
+}
+
+html[data-hkjc-app-mode="on"] .next-draw-table-header {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+html[data-hkjc-app-mode="on"] .next-draw-table-estAmount {
+  background: #fff5f5 !important;
+  border: 1px solid #fecaca !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+}
+
+html[data-hkjc-app-mode="on"] .ball-panel-table-container,
+html[data-hkjc-app-mode="on"] #ball-panel-table-container {
+  overflow-x: hidden !important;
+  background: var(--hkjc-surface) !important;
+  border-radius: 12px !important;
+  padding: 10px 8px !important;
+  border: 1px solid var(--hkjc-border) !important;
+}
+
+html[data-hkjc-app-mode="on"] #ball-panel-table,
+html[data-hkjc-app-mode="on"] .ball-panel-table {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"] #ball-panel-table .table-row {
+  display: contents !important;
+}
+
+html[data-hkjc-app-mode="on"] #ball-panel-table .table-cell {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"] .red-ball,
+html[data-hkjc-app-mode="on"] .blue-ball,
+html[data-hkjc-app-mode="on"] .green-ball {
+  width: 100% !important;
+  max-width: 38px !important;
+  min-width: 32px !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"] .marksixMain .sticky-outer-wrapper,
+html[data-hkjc-app-mode="on"] .marksixMain .sticky-inner-wrapper {
+  position: static !important;
+  height: auto !important;
+  transform: none !important;
+}
+
+/* =================== BETSLIP & LOGIN BOTTOM SHEET (iOS WebKit-Safe!) =================== */
+/* Strictly target real #betslip-container, NEVER empty .betslip-container.reset spacers */
+html[data-hkjc-app-mode="on"] .betslip-container.reset {
+  display: none !important;
+}
+
+html[data-hkjc-app-mode="on"] #betslip-container {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: calc(86dvh - 48px) !important;
+  max-height: calc(86dvh - 48px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #e7e7e7 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.35) !important;
+  z-index: 2147483002 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  transform: translateY(110%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-desktop-frame="on"] #betslip-container {
+  left: 50% !important;
+  right: auto !important;
+  width: 480px !important;
+  max-width: 480px !important;
+  margin-left: -240px !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-betslip-open="true"] #betslip-container {
+  display: flex !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-betslip-open="true"] #betslip-over-lay {
+  display: none !important;
+}
+
+/* Definite height flex column so inner scrollView NEVER collapses to 0px on iOS Safari WebKit */
+html[data-hkjc-app-mode="on"][data-hkjc-betslip-open="true"] #betslip-container #divBetSlipNormal {
+  display: flex !important;
+  flex-direction: column !important;
+  visibility: visible !important;
+  position: static !important;
+  top: 0 !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-betslip-open="true"] #betslip-container #login {
+  display: block !important;
+  visibility: visible !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  opacity: 1 !important;
+  border-radius: 0 !important;
+  padding: 10px 12px !important;
+  box-sizing: border-box !important;
+}
+
+/* Flatten react-custom-scrollbars inside .betSlipScrollBars so .bet-line items ALWAYS render & scroll */
+html[data-hkjc-app-mode="on"][data-hkjc-betslip-open="true"] #betslip-container .betSlipScrollBars {
+  display: block !important;
+  flex: 1 1 0% !important;
+  min-height: 160px !important;
+  height: auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  background: #f2f4f7 !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-betslip-open="true"] #betslip-container .betSlipScrollBars > div {
+  position: static !important;
+  height: auto !important;
+  min-height: 100% !important;
+  overflow: visible !important;
+  width: 100% !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-betslip-open="true"] #betslip-container [data-testid="bet_placeBetList_scrollView"] {
+  position: static !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: 120px !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 8px 10px 20px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-betslip-open="true"] #betslip-container #betslip-panel {
+  display: block !important;
+  visibility: visible !important;
+  position: static !important;
+  height: auto !important;
+  min-height: 120px !important;
+  overflow: visible !important;
+  padding-bottom: 16px !important;
+}
+
+/* Crisp 3-in-1 style bet line cards inside #betslip-panel */
+html[data-hkjc-app-mode="on"] #betslip-panel .bet-line {
+  display: block !important;
+  visibility: visible !important;
+  background: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  margin: 0 0 8px 0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+  color: #111827 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"] #betslip-panel .fb-bet-line {
+  border-left: 4px solid #009944 !important;
+}
+
+html[data-hkjc-app-mode="on"] #betslip-panel .rc-bet-line {
+  border-left: 4px solid #122c68 !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-betslip-open="true"] #betslip-container .control {
+  flex-shrink: 0 !important;
+  border-radius: 0 !important;
+  padding: 10px 12px calc(12px + var(--hkjc-safe-bottom)) !important;
+  background: #ffffff !important;
+  border-top: 1px solid #e5e7eb !important;
+  margin-top: 0 !important;
+}
+
+html[data-hkjc-app-mode="on"][data-hkjc-betslip-open="true"] body {
+  overflow: hidden !important;
+}
+
+/* Native HKJC Login & Stake Inputs: 16px prevents iOS Safari auto-zoom on focus */
+html[data-hkjc-app-mode="on"] input#login-account-input,
+html[data-hkjc-app-mode="on"] input#login-password-input,
+html[data-hkjc-app-mode="on"] #divBetSlipNormal input[type="text"],
+html[data-hkjc-app-mode="on"] #divBetSlipNormal input[type="password"],
+html[data-hkjc-app-mode="on"] #divBetSlipNormal input[type="number"] {
+  font-size: 16px !important;
+  min-height: 40px !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-hkjc-app-mode="on"] div.signIn.cta_yellow,
+html[data-hkjc-app-mode="on"] button[data-testid="bet_placeBet_button"],
+html[data-hkjc-app-mode="on"] button[data-testid="bet_clean_button"] {
+  min-height: 44px !important;
+  border-radius: 10px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html[data-hkjc-app-mode="on"] .left-content img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+hkjc-app-shell {
+  all: initial;
+  position: fixed;
+  z-index: 2147483000;
+  pointer-events: none;
+  inset: 0;
+  display: block;
+}

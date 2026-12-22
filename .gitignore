@@ -1,0 +1,9 @@
+# Protected proprietary Android APK (376MB — exceeds GitHub 100MB limit & must never be committed)
+*.apk
+
+# Local tooling, harness-guard state, Xcode build output, OS metadata
+.guard/
+safari-xcode/
+node_modules/
+.DS_Store
+*.log

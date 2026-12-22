@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>HKJC 3-in-1 App 模式｜手機網頁升級工具（iOS / Android / 電腦）</title>
+  <meta name="description" content="將 bet.hkjc.com（足球・賽馬・六合彩）手機網頁升級為貼近官方 3-in-1 App 介面，支援 iOS Safari、Android 及電腦瀏覽器，零追蹤、保留官方安全登入與投注確認。" />
+  <link rel="icon" type="image/png" href="./assets/icon-128.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-128.png" />
+  <style>
+    :root {
+      --green: #009944;
+      --green-dark: #007a36;
+      --navy: #122c68;
+      --gold: #fecf13;
+      --gold-dark: #eab308;
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green-dark); }
+    .hero {
+      background: linear-gradient(150deg, var(--green) 0%, #007d37 65%, var(--navy) 100%);
+      color: #fff;
+      padding: calc(28px + env(safe-area-inset-top, 0px)) 20px 34px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 760px; margin: 0 auto; }
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 auto 20px;
+      max-width: 560px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 15px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold {
+      background: var(--gold);
+      color: #111827;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+    .btn-light {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .container {
+      max-width: 780px;
+      margin: -18px auto 48px;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(17, 24, 39, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #eef2ef;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--green-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .steps li {
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+    .url-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+    .url-box code {
+      flex: 1 1 220px;
+      font-size: 12.5px;
+      word-break: break-all;
+      color: var(--navy);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .copy-btn {
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .feat {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .feat h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--green-dark);
+    }
+    .feat p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .safe-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .safe-list li { margin-bottom: 6px; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px 16px 32px;
+    }
+    footer a { text-decoration: none; font-weight: 600; }
+    .dot { margin: 0 8px; opacity: 0.4; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <img class="app-icon" src="./assets/icon-128.png" alt="HKJC 3-in-1 App 模式圖示" />
+      <div><span class="badge">v1.0.0 · 支援 iOS Safari / Android / 電腦 · 自動更新</span></div>
+      <h1>HKJC 3-in-1 App 模式</h1>
+      <p>為 <strong>bet.hkjc.com</strong>（足球・賽馬・六合彩）手機網頁加上貼近官方 App 的流暢介面與過關易體驗，完全保留馬會原生登入及最終下注確認。</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="./downloads/hkjc-app-mode.user.js">一鍵安裝腳本 (.user.js)</a>
+        <a class="btn btn-light" href="./downloads/hkjc-chrome.zip" download>Android 擴充包 (.zip)</a>
+        <a class="btn btn-light" href="https://t.me/r4e954" target="_blank" rel="noopener noreferrer">Telegram 意見回饋</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="install">
+      <h2>📲 選擇你的裝置（3 分鐘安裝）</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="ios" role="tab" aria-selected="true">iPhone / iPad</button>
+        <button class="tab-btn" data-tab="android" role="tab" aria-selected="false">Android 手機</button>
+        <button class="tab-btn" data-tab="desktop" role="tab" aria-selected="false">電腦瀏覽器</button>
+      </div>
+
+      <!-- iOS -->
+      <div class="panel active" id="panel-ios">
+        <div class="notice">
+          <strong>提示：</strong>iPhone 請使用系統內置 <strong>Safari</strong> 瀏覽器（官方手機 Chrome 不支援擴充功能）。安裝後支援自動更新，免 Xcode、永不過期。
+        </div>
+        <ol class="steps">
+          <li>前往 App Store 下載免費的 <strong>Userscripts</strong>（或 <strong>Stay</strong>）App。</li>
+          <li>打開 iPhone <strong>設定 → App → Safari → 延伸功能 → Userscripts</strong>，將開關打開，並把「所有網站」或 <code>bet.hkjc.com</code> 設為<strong>允許</strong>。</li>
+          <li>用 Safari 點擊下方「<strong>安裝 Userscript</strong>」（或複製腳本連結，在 Userscripts / Stay 內選擇「從網址匯入 / 下載」）。</li>
+          <li>打開 <a href="https://bet.hkjc.com/ch/football/home" target="_blank" rel="noopener noreferrer">bet.hkjc.com/ch/football/home</a>，即時自動切換為 App 介面！</li>
+        </ol>
+        <div class="url-box">
+          <code id="script-url">https://hannahl0721.github.io/JCweb/downloads/hkjc-app-mode.user.js</code>
+          <button class="btn btn-outline copy-btn" type="button" data-copy-target="script-url">複製連結</button>
+        </div>
+        <div class="action-bar">
+          <a class="btn btn-green" href="./downloads/hkjc-app-mode.user.js">安裝 Userscript（iOS Safari）</a>
+        </div>
+      </div>
+
+      <!-- Android -->
+      <div class="panel" id="panel-android">
+        <div class="notice">
+          <strong>提示：</strong>Android 官方 Chrome App 不支援擴充功能，請任選以下兩種免費方法：
+        </div>
+        <h3 style="margin: 0 0 8px; font-size: 15px; color: var(--green-dark);">方法 A：Firefox / Edge ＋ Tampermonkey（推薦，支援自動更新）</h3>
+        <ol class="steps">
+          <li>在 Google Play 安裝 <strong>Firefox</strong>（或 Microsoft Edge）瀏覽器，並於瀏覽器附加元件內安裝 <strong>Tampermonkey</strong>。</li>
+          <li>直接點擊下方「<strong>一鍵安裝 Userscript</strong>」，Tampermonkey 會自動彈出安裝畫面，按「<strong>安裝</strong>」即完成。</li>
+        </ol>
+        <div class="action-bar" style="margin-bottom: 18px;">
+          <a class="btn btn-green" href="./downloads/hkjc-app-mode.user.js">一鍵安裝 Userscript (.user.js)</a>
+        </div>
+
+        <h3 style="margin: 0 0 8px; font-size: 15px; color: var(--navy);">方法 B：Mises / Kiwi / Lemur Browser（直接載入 .zip 插件）</h3>
+        <ol class="steps">
+          <li>在 Google Play 安裝 <strong>Mises Browser</strong>（或 Kiwi / Lemur Browser）。</li>
+          <li>點擊下方按鈕下載 <code>hkjc-chrome.zip</code>。</li>
+          <li>打開瀏覽器選單 → <strong>擴充功能 (Extensions)</strong> → 開啟<strong>開發人員模式</strong> → 點「<strong>+(from .zip)</strong>」選擇剛下載的 <code>hkjc-chrome.zip</code>。</li>
+        </ol>
+        <div class="action-bar">
+          <a class="btn btn-outline" href="./downloads/hkjc-chrome.zip" download>下載 Android 擴充包 (hkjc-chrome.zip)</a>
+        </div>
+      </div>
+
+      <!-- Desktop -->
+      <div class="panel" id="panel-desktop">
+        <ol class="steps">
+          <li><strong>最簡單（Chrome / Edge / Firefox / Safari）</strong>：安裝 <strong>Tampermonkey</strong> 或 <strong>Userscripts</strong> 擴充功能，再點下方「一鍵安裝 Userscript」。</li>
+          <li><strong>Chrome / Edge 原生插件版</strong>：下載 <code>hkjc-chrome.zip</code> 解壓後，於 <code>chrome://extensions/</code> 開啟開發人員模式 → 載入未封裝項目。</li>
+          <li>在電腦寬螢幕可透過右上角切換「永遠開啟」，以 <code>480px</code> 置中手機框預覽操作。</li>
+        </ol>
+        <div class="action-bar">
+          <a class="btn btn-green" href="./downloads/hkjc-app-mode.user.js">一鍵安裝 Userscript (.user.js)</a>
+          <a class="btn btn-outline" href="./downloads/hkjc-chrome.zip" download>下載 Chrome 擴充包 (.zip)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>✨ 核心功能亮點</h2>
+      <div class="grid-2">
+        <div class="feat">
+          <h3>足球・賽馬・六合彩全覆蓋</h3>
+          <p>緊湊 3-in-1 橫排賽事卡（一屏 4–5 場）、賽馬完整場次列、六合彩 7 欄對稱號碼格，針對手機觸控擴大熱區。</p>
+        </div>
+        <div class="feat">
+          <h3>原生「過關易」一鍵過關</h3>
+          <p>主頁或單場加入注項後直開投注區，點擊「過關易」即時試算 2X1–6X63，生成過關並自動清理重複單場注項。</p>
+        </div>
+        <div class="feat">
+          <h3>過關分頁預設「全選」＋跨場記憶</h3>
+          <p>進入過關詳情自動套用「全選」投注種類，跨選 A/B/C 場次底部即時更新數量，只需按一次「加入注項」即生成過關。</p>
+        </div>
+        <div class="feat">
+          <h3>6 格底部導覽＋意見回饋</h3>
+          <p>足球｜過關｜賽馬｜六合彩｜投注區｜意見（一鍵打開 Telegram 聯絡開發者），並可隨時按右上角切換回原版網頁。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔒 安全與私隱承諾</h2>
+      <ul class="safe-list">
+        <li><strong>純本地介面優化</strong>：零外部 API 請求、零追蹤器、零第三方套件，全部程式碼開源可查。</li>
+        <li><strong>絕不接觸帳號密碼</strong>：完全不讀取馬會登入帳號及密碼輸入框內容，沿用官方原生登入流程。</li>
+        <li><strong>絕不自動下注</strong>：所有最終「發送注項 / 確認投注」均必須由你本人親手在馬會原生投注單確認。</li>
+        <li><strong>非官方獨立工具</strong>：本項目與香港賽馬會（HKJC）並無任何關聯或隸屬關係。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/HannahL0721/JCweb" target="_blank" rel="noopener noreferrer">GitHub 專案 (HannahL0721/JCweb)</a>
+    <span class="dot">•</span>
+    <a href="https://t.me/r4e954" target="_blank" rel="noopener noreferrer">Telegram 意見 (@r4e954)</a>
+    <span class="dot">•</span>
+    <a href="https://bet.hkjc.com/ch/football/home" target="_blank" rel="noopener noreferrer">前往 bet.hkjc.com</a>
+  </footer>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll(".tab-btn");
+      const panels = {
+        ios: document.getElementById("panel-ios"),
+        android: document.getElementById("panel-android"),
+        desktop: document.getElementById("panel-desktop"),
+      };
+      function activate(key) {
+        tabs.forEach((btn) => {
+          const active = btn.dataset.tab === key;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        Object.keys(panels).forEach((k) => {
+          panels[k].classList.toggle("active", k === key);
+        });
+      }
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => activate(btn.dataset.tab));
+      });
+
+      const ua = navigator.userAgent || "";
+      if (/Android/i.test(ua)) {
+        activate("android");
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        activate("ios");
+      } else {
+        activate("desktop");
+      }
+
+      document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const el = document.getElementById(btn.getAttribute("data-copy-target"));
+          const text = el ? el.textContent.trim() : "";
+          try {
+            await navigator.clipboard.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = "已複製！";
+            setTimeout(() => (btn.textContent = orig), 1600);
+          } catch (_) {
+            window.prompt("請手動複製以下連結：", text);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
