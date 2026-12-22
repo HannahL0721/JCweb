@@ -173,6 +173,54 @@
       margin-bottom: 10px;
       font-size: 14.5px;
     }
+    .visual-steps {
+      display: grid;
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .vstep {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .vstep-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .vstep-num {
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .vstep-note {
+      margin: 6px 0 0 36px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .vstep-img {
+      display: block;
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      margin: 12px auto 2px;
+      border-radius: 14px;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 6px 18px rgba(17, 24, 39, 0.1);
+    }
     .url-box {
       display: flex;
       gap: 8px;
@@ -268,12 +316,39 @@
         <div class="notice">
           <strong>提示：</strong>iPhone 請使用系統內置 <strong>Safari</strong> 瀏覽器（官方手機 Chrome 不支援擴充功能）。安裝後支援自動更新，免 Xcode、永不過期。
         </div>
-        <ol class="steps">
-          <li>前往 App Store 下載免費的 <strong>Userscripts</strong>（或 <strong>Stay</strong>）App。</li>
-          <li>打開 iPhone <strong>設定 → App → Safari → 延伸功能 → Userscripts</strong>，將開關打開，並把「所有網站」或 <code>bet.hkjc.com</code> 設為<strong>允許</strong>。</li>
-          <li>用 Safari 點擊下方「<strong>安裝 Userscript</strong>」（或複製腳本連結，在 Userscripts / Stay 內選擇「從網址匯入 / 下載」）。</li>
-          <li>打開 <a href="https://bet.hkjc.com/ch/football/home" target="_blank" rel="noopener noreferrer">bet.hkjc.com/ch/football/home</a>，即時自動切換為 App 介面！</li>
-        </ol>
+        <div class="action-bar" style="margin-top: 0; margin-bottom: 14px;">
+          <a class="btn btn-green" href="./downloads/hkjc-app-mode.user.js">安裝 Userscript（iOS Safari）</a>
+        </div>
+        <div class="visual-steps">
+          <div class="vstep">
+            <div class="vstep-head"><span class="vstep-num">1</span><span>前往 App Store 下載免費的 <strong>Userscripts</strong> App（認住 <code>&lt;/&gt;</code> 圖示，作者 Justin Wasack）</span></div>
+            <img class="vstep-img" src="./assets/ios-guide/step1.jpg" alt="步驟 1：App Store 下載 Userscripts" loading="lazy" />
+          </div>
+          <div class="vstep">
+            <div class="vstep-head"><span class="vstep-num">2</span><span>用 Safari 打開本頁，點擊紅色箭頭標示的<strong>安裝鍵</strong>（頁頂黃色或下方綠色按鈕均可）</span></div>
+            <img class="vstep-img" src="./assets/ios-guide/step2.jpg" alt="步驟 2：點擊安裝按鈕" loading="lazy" />
+          </div>
+          <div class="vstep">
+            <div class="vstep-head"><span class="vstep-num">3</span><span>進入程式碼畫面後，點擊底部網址列左邊的<strong>延伸功能按鈕</strong>（拼圖／橫線圖示），再選最底部的藍字 <strong><code>&lt;/&gt;</code> Userscripts</strong></span></div>
+            <img class="vstep-img" src="./assets/ios-guide/step3.jpg" alt="步驟 3A：點擊 Safari 網址列左邊按鈕" loading="lazy" />
+            <img class="vstep-img" src="./assets/ios-guide/step4.jpg" alt="步驟 3B：選擇底部 Userscripts" loading="lazy" />
+          </div>
+          <div class="vstep">
+            <div class="vstep-head"><span class="vstep-num">4</span><span>第一次使用需先初始化：點擊畫面中間藍字 <strong>Open Userscripts App</strong> 打開一次 App</span></div>
+            <img class="vstep-img" src="./assets/ios-guide/step5.jpg" alt="步驟 4：點擊 Open Userscripts App" loading="lazy" />
+          </div>
+          <div class="vstep">
+            <div class="vstep-head"><span class="vstep-num">5</span><span>打開 Userscripts App 後，毋須特別操作，可<strong>立即切換回 Safari</strong></span></div>
+          </div>
+          <div class="vstep">
+            <div class="vstep-head"><span class="vstep-num">6</span><span>回到 Safari 重複步驟 3（點網址列左鍵 → <code>&lt;/&gt;</code> Userscripts），上方會出現黃條提示，點選 <strong>Tap to install</strong></span></div>
+            <img class="vstep-img" src="./assets/ios-guide/step6.jpg" alt="步驟 6：點選 Tap to install 完成安裝" loading="lazy" />
+          </div>
+          <div class="vstep">
+            <div class="vstep-head"><span class="vstep-num">7</span><span>完成安裝！打開或刷新一次 <a href="https://bet.hkjc.com/ch/football/home" target="_blank" rel="noopener noreferrer">bet.hkjc.com/ch/football/home</a>，即可享受 App 模式介面</span></div>
+            <p class="vstep-note">如 Safari 詢問權限，請選「永遠允許」於 <code>bet.hkjc.com</code> 執行。</p>
+          </div>
+        </div>
         <div class="url-box">
           <code id="script-url">https://hannahl0721.github.io/JCweb/downloads/hkjc-app-mode.user.js</code>
           <button class="btn btn-outline copy-btn" type="button" data-copy-target="script-url">複製連結</button>

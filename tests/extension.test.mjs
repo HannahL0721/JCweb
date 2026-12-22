@@ -628,10 +628,14 @@ test("GitHub release artifacts (.gitignore, auto-update URLs, and docs/ GitHub P
   assert.ok(fs.existsSync(path.join(ROOT, "docs", ".nojekyll")), "Missing docs/.nojekyll");
   assert.ok(fs.existsSync(path.join(ROOT, "docs", "downloads", "hkjc-chrome.zip")), "Missing docs/downloads/hkjc-chrome.zip");
   assert.ok(fs.existsSync(path.join(ROOT, "docs", "assets", "icon-128.png")), "Missing docs/assets/icon-128.png");
+  for (let i = 1; i <= 6; i += 1) {
+    assert.ok(fs.existsSync(path.join(ROOT, "docs", "assets", "ios-guide", `step${i}.jpg`)), `Missing iOS guide step${i}.jpg`);
+  }
 
   const indexHtml = fs.readFileSync(path.join(ROOT, "docs", "index.html"), "utf8");
   assert.ok(indexHtml.includes("HannahL0721/JCweb"));
   assert.ok(indexHtml.includes("./downloads/hkjc-app-mode.user.js"));
   assert.ok(indexHtml.includes("./downloads/hkjc-chrome.zip"));
+  assert.ok(indexHtml.includes("./assets/ios-guide/step6.jpg"));
   assert.equal(indexHtml.includes("https://t.me/r4e954"), false);
 });
